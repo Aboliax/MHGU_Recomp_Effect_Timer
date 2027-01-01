@@ -58,6 +58,11 @@ static float remaining(u32 p,int id){
 #undef SONG
 #undef V
 }
+// Attack and defense from Demondrug, Armorskin and their mega versions: a number without a timer that stays until the hunter faints.
+// These get a full bar. A boost with a timer on top of it (a seed, a powder, a song) shows its own time first.
+static int lasting(u32 p,int id){
+    return id==0?*(volatile signed char*)(p+0x2800)>0:id==1?*(volatile signed char*)(p+0x2801)>0:0;
+}
 static void track(Timer *a,float v,int reset){
     if(!(v>0 && v<1000000))v=0;
     if(reset || !v || v>a->left)a->full=v;
@@ -84,7 +89,10 @@ static void plate(u32 w){
         u32 o=U32(U32(inst,0xd8),4*objidx);
         if(!valid(o)||U32(o,0)!=T+0x178fcc8)continue;
         ((void(*)(u32,float))(T+0xa4ab2c))(o,188.f+34*i);
-        if(U8(w,0xf8+i*12)&&id<(i?36:54)&&(U32(o,0x54)&1))shown[i]=timers[id+(i?54:0)];
+        if(U8(w,0xf8+i*12)&&id<(i?36:54)&&(U32(o,0x54)&1)){
+            shown[i]=timers[id+(i?54:0)];
+            if(!i && !(shown[i].left>0) && lasting(p,id))shown[i]=(Timer){1e9f,1e9f};
+        }
     }
 }
 static void draw(u32 l,u32 ctx){
@@ -101,7 +109,7 @@ static void rect(void *dl,float a,float b,float c,float d,u32 col){
 static void meter(void *dl,float a,float b,Timer t,int slot){
     if(!(t.left>0 && t.full>=t.left))return;
     float f=t.left/t.full;
-    u32 color=bar_color(t.left,slot);
+    u32 color=bar_color(t.left,t.full,slot);
     const u32 dark=0xd8101010;
     rect(dl,a-1,b+32,a+25,b+37,dark);
     rect(dl,a,b+33,a+longer(1,24*f),b+36,color);
@@ -132,5 +140,5 @@ EXPORT void forge_onInit(void){
     }
     forge_hook_create((void*)(T+0x63487c),plate,&native_plate);
     forge_hook_create((void*)(T+0x919cfc),draw,&native_draw);
-    forge_log(1,"[effecttimer] v1.0 loaded");
+    forge_log(1,"[effecttimer] v1.1 loaded");
 }

@@ -2,7 +2,7 @@ typedef struct {u32 version,split; Scheme groups[2];} Settings;
 static int loaded,dirty,retry,save_error;
 static void copy_scheme(Scheme *to,const Scheme *from){
     for(int i=0;i<3;i++){
-        to->point[i].sec=from->point[i].sec;
+        to->point[i].sec=i?from->point[i].sec:LONGEST;
         for(int j=0;j<3;j++)to->point[i].rgb[j]=from->point[i].rgb[j];
     }
 }
@@ -58,7 +58,6 @@ EXPORT void forge_onUpdate(void){
 
 static void editor(int group){
     Scheme *s=&schemes[group];
-    static const char *labels[]={"High","Middle","Low"};
     igPushID_Int(group);
     igTextUnformatted(group?"Debuffs":separate?"Buffs":"Buffs and debuffs",0);
     for(int i=0;i<3;i++){
@@ -66,13 +65,16 @@ static void editor(int group){
         igPushID_Int(i);
         if(igColorEdit3("##color",p->rgb,1<<5))dirty=24;
         igSameLine(0,-1);
-        igSetNextItemWidth(igGetFontSize()*9);
-        int sec=p->sec;
-        if(igInputInt(labels[i],&sec,1,10,0)){
-            int min=i==2?0:s->point[i+1].sec+1;
-            int max=i==0?86400:s->point[i-1].sec-1;
-            p->sec=sec<min?min:sec>max?max:sec;
-            dirty=24;
+        if(!i)igTextUnformatted("Full time",0);
+        else{
+            igSetNextItemWidth(igGetFontSize()*9);
+            int sec=p->sec;
+            if(igInputInt(i==1?"seconds left":"seconds left, until it ends",&sec,1,10,0)){
+                int min=i==2?0:s->point[2].sec+1;
+                int max=i==1?LONGEST-1:s->point[1].sec-1;
+                p->sec=sec<min?min:sec>max?max:sec;
+                dirty=24;
+            }
         }
         igPopID();
     }
@@ -85,7 +87,8 @@ EXPORT void forge_onImGuiRender(void){
     if(!igTreeNode_Str("Effect Timer"))return;
     if(save_error)igTextUnformatted("Settings unavailable. Retrying...",0);
     if(loaded){
-        igTextUnformatted("Seconds remaining. Click a swatch to edit.",0);
+        igTextUnformatted("The bar starts in the first color and reaches the others",0);
+        igTextUnformatted("at the times next to them. Click a color to edit it.",0);
         editor(0);
         if(igCheckbox("Separate debuff colors and times",&separate))dirty=24;
         if(separate)editor(1);

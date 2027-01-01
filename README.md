@@ -4,12 +4,13 @@ A small mod for MHGU Recomp that shows how long your buffs and ailments still la
 
 ![Two status icons with their timer bars](images/bars.png)
 
-- The bar is **green** with a minute or more left, turns **yellow** towards 30 seconds and **red** towards 10 seconds.
+- The bar starts **green**, whatever the full time of the effect is, and blends to **yellow** by 30 seconds left and to **red** by 10 seconds. It stays red until the effect ends.
 - The game shows one buff and one ailment at a time and switches between them when you have several. The bar always belongs to the icon that is showing.
 - Use the same item again and the bar starts full again.
 - If several things give you the same icon, the bar shows the one that lasts longest.
+- Demondrug, Armorskin and their mega versions have no time limit: they last until you faint. Their bar stays full. A seed or powder on top shows its own time first, then the bar is full again.
 
-It covers the boosts from items, hot and cold drinks, hunting horn songs, poison, lowered defense and the elemental blights. Effects that have no time limit, or end when you do something, have no bar. A few special effects and weapon states aren't covered either, and then you only see the icon.
+It covers the boosts from items, hot and cold drinks, hunting horn songs, poison, lowered defense and the elemental blights. Other effects that have no time limit, or end when you do something, have no bar. A few special effects and weapon states aren't covered either, and then you only see the icon.
 
 The time is what the game's own timer has left. Rolling to get rid of a blight, or a cure, still ends it early.
 
@@ -17,7 +18,7 @@ To make room for the bars, the two icons stand a little further apart. Only your
 
 ## Settings
 
-Press Insert to open the recomp's plugin menu, then open **Effect Timer**. You can change the three colors and the number of seconds each one stands for. Turn on **Separate debuff colors and times** to give ailments their own set.
+Press Insert to open the recomp's plugin menu, then open **Effect Timer**. You can change the three colors, and how many seconds are left when the bar reaches the second and the third one. Turn on **Separate debuff colors and times** to give ailments their own set.
 
 ![The settings in the plugin menu](images/settings.png)
 
@@ -26,7 +27,7 @@ Press Insert to open the recomp's plugin menu, then open **Effect Timer**. You c
 - MHGU Recomp on Windows. Tested with version 0.25.2, both with no other mods and with many, at 16:9, 16:10 and 21:9.
 - The game at version 1.4.0. The mod uses addresses from that version and won't work with others.
 
-Not tested: online play, a Switch or an emulator, and every single buff and ailment (attack up and mud were tried).
+Not tested: online play, a Switch or an emulator, and every single buff and ailment (attack up, defense up and mud were tried).
 
 ## Install
 
@@ -41,7 +42,7 @@ The settings are kept in `effect_timer.bin` in the game's save folder.
 
 ## Is it working?
 
-The game's `log.txt` should have the line `[effecttimer] v1.0 loaded`.
+The game's `log.txt` should have the line `[effecttimer] v1.1 loaded`.
 
 ## Build it yourself
 
