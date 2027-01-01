@@ -18,6 +18,8 @@ subprocess.run([sys.executable, os.path.join(SRC, 'mknro.py'), elf, nro], check=
 dst = os.path.join(OUT, *REL.split('/'))
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 shutil.copyfile(nro, dst)
+shutil.copyfile(os.path.join(ROOT, 'manifest.json'), os.path.join(OUT, 'mods', 'buff-timers', 'manifest.json'))
 with zipfile.ZipFile(os.path.join(OUT, 'MHGU-Buff-Timers.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(nro, REL)
+    z.write(os.path.join(ROOT, 'manifest.json'), 'mods/buff-timers/manifest.json')   # for the mod registry
 print('out/MHGU-Buff-Timers.zip')
