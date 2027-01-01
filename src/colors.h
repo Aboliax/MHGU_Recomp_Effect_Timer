@@ -37,3 +37,4 @@ static u32 bar_color(float ticks,float full,int slot){
     }
     return out;
 }
+static u32 first_color(int slot){return bar_color(LONGEST*60.f,LONGEST*60.f,slot);}

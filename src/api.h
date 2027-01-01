@@ -13,6 +13,7 @@ typedef struct { float x, y; } V2;
 extern SOFT void *igGetBackgroundDrawList_Nil(void);
 extern SOFT void *igGetIO_Nil(void);
 extern SOFT void ImDrawList_AddRectFilled(void *dl, V2 a, V2 b, u32 col, float rounding, int flags);
+extern SOFT void ImDrawList_AddLine(void *dl, V2 a, V2 b, u32 col, float thickness);
 extern u8 forge_fs_fileExists(const char *path);
 extern u8 forge_fs_mountSaveData(void);
 extern void forge_fs_unmountSaveData(void);

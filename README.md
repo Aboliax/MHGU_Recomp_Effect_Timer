@@ -1,20 +1,19 @@
 # MHGU Recomp Effect Timer
 
-A small mod for MHGU Recomp that shows how long your buffs and ailments still last. Each status icon next to your health bar gets a small bar that runs down with the time left.
+A small mod for MHGU Recomp that shows all your buffs and ailments at once, and how long each one still lasts. The game itself shows one buff and one ailment at a time and switches between them.
 
-![Two status icons with their timer bars](images/bars.png)
+![Five status icons next to each other, four with a timer bar and one with an infinity sign](images/bars.png)
 
-- The bar starts **green**, whatever the full time of the effect is, and blends to **yellow** by 30 seconds left and to **red** by 10 seconds. It stays red until the effect ends.
-- The game shows one buff and one ailment at a time and switches between them when you have several. The bar always belongs to the icon that is showing.
+- Every status icon stands next to your name, buffs first, then ailments. They are the game's own icons.
+- The small bar under an icon runs down with the time left. It starts **green**, whatever the full time of the effect is, and blends to **yellow** by 30 seconds left and to **red** by 10 seconds. It stays red until the effect ends.
+- Buffs without a time limit, such as Demondrug and Armorskin, have a small **infinity sign** instead of a bar.
 - Use the same item again and the bar starts full again.
-- If several things give you the same icon, the bar shows the one that lasts longest.
-- Demondrug, Armorskin and their mega versions have no time limit: they last until you faint. Their bar stays full. A seed or powder on top shows its own time first, then the bar is full again.
-
-It covers the boosts from items, hot and cold drinks, hunting horn songs, poison, lowered defense and the elemental blights. Other effects that have no time limit, or end when you do something, have no bar. A few special effects and weapon states aren't covered either, and then you only see the icon.
+- If several things give you the same icon, the bar shows the one that lasts longest. With Demondrug and a Might Seed you see the seed's time first, then the infinity sign.
+- Ailments that last until you shake them off have only their icon.
 
 The time is what the game's own timer has left. Rolling to get rid of a blight, or a cure, still ends it early.
 
-To make room for the bars, the two icons stand a little further apart. Only your own icons change, not those of other hunters.
+Up to 16 icons fit. Only your own change, not those of other hunters.
 
 ## Settings
 
@@ -27,7 +26,7 @@ Press Insert to open the recomp's plugin menu, then open **Effect Timer**. You c
 - MHGU Recomp on Windows. Tested with version 0.25.2, both with no other mods and with many, at 16:9, 16:10 and 21:9.
 - The game at version 1.4.0. The mod uses addresses from that version and won't work with others.
 
-Not tested: online play, a Switch or an emulator, and every single buff and ailment (attack up, defense up and mud were tried).
+Not tested: online play, a Switch or an emulator, and every single buff and ailment (their timers were started directly, not by using every item and song).
 
 ## Install
 
@@ -42,7 +41,7 @@ The settings are kept in `effect_timer.bin` in the game's save folder.
 
 ## Is it working?
 
-The game's `log.txt` should have the line `[effecttimer] v1.1 loaded`.
+The game's `log.txt` should have the line `[effecttimer] v1.2 loaded`.
 
 ## Build it yourself
 

@@ -1,12 +1,12 @@
 {
   "manifest_version": 4,
   "id": "aboliax/effect-timer",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Effect Timer",
   "authors": [
     "Aboliax"
   ],
-  "description": "Shows a small bar under each status icon with the time left on your buffs and ailments.",
+  "description": "Shows all your buffs and ailments at once, each with a small bar for the time left.",
   "gamebananalink": "",
   "github_link": "https://github.com/Aboliax/MHGU_Recomp_Effect_Timer",
   "category": "qol",
