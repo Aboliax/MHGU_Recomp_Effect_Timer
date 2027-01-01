@@ -1,4 +1,4 @@
-# MHGU Recomp Buff Timers
+# MHGU Recomp Effect Timer
 
 A small mod for MHGU Recomp that shows how long your buffs and ailments still last. Each status icon next to your health bar gets a small bar that runs down with the time left.
 
@@ -17,7 +17,7 @@ To make room for the bars, the two icons stand a little further apart. Only your
 
 ## Settings
 
-Press Insert to open the recomp's plugin menu, then open **Buff Timers**. You can change the three colors and the number of seconds each one stands for. Turn on **Separate debuff colors and times** to give ailments their own set.
+Press Insert to open the recomp's plugin menu, then open **Effect Timer**. You can change the three colors and the number of seconds each one stands for. Turn on **Separate debuff colors and times** to give ailments their own set.
 
 ![The settings in the plugin menu](images/settings.png)
 
@@ -32,16 +32,16 @@ Not tested: online play, a Switch or an emulator, and every single buff and ailm
 
 Your *game folder* is the one with `mhgurecomp.exe` in it. Close the game first.
 
-1. Get `MHGU-Buff-Timers.zip` from [Releases](https://github.com/Aboliax/MHGU_Recomp_Effect_Timer/releases), or build it yourself (see below), and unpack it into your game folder. You should end up with `mods\buff-timers\romfs\nativeNX\plugins\buff_timers.nro`.
-2. If you have a `mods\load_order.txt`, add a line `buff-timers` to it. Only listed mods load when that file exists. If you don't have one, there is nothing to do.
+1. Get `MHGU-Effect-Timer.zip` from [Releases](https://github.com/Aboliax/MHGU_Recomp_Effect_Timer/releases), or build it yourself (see below), and unpack it into your game folder. You should end up with `mods\effect-timer\romfs\nativeNX\plugins\effect_timer.nro`.
+2. If you have a `mods\load_order.txt`, add a line `effect-timer` to it. Only listed mods load when that file exists. If you don't have one, there is nothing to do.
 
-To uninstall, delete `mods\buff-timers` and take its line out of `load_order.txt`.
+To uninstall, delete `mods\effect-timer` and take its line out of `load_order.txt`.
 
-The settings are kept in `buff_timer_colors.bin` in the game's save folder.
+The settings are kept in `effect_timer.bin` in the game's save folder.
 
 ## Is it working?
 
-The game's `log.txt` should have the line `[buff] v1.0 loaded`.
+The game's `log.txt` should have the line `[effecttimer] v1.0 loaded`.
 
 ## Build it yourself
 
@@ -52,6 +52,6 @@ pip install ziglang==0.16.0
 python build.py
 ```
 
-This makes `out/MHGU-Buff-Timers.zip`. The main file is `src/buff_timers.c`; `colors.h` and `settings.h` next to it have the colors and the settings page.
+This makes `out/MHGU-Effect-Timer.zip`. The main file is `src/effect_timer.c`; `colors.h` and `settings.h` next to it have the colors and the settings page.
 
 The mod contains no game files.

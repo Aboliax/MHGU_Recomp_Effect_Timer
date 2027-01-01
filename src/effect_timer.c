@@ -1,4 +1,4 @@
-// Buff Timers: a plugin for MHGU Recomp (Monster Hunter Generations Ultimate 1.4.0). A bar under each of the two status icons beside
+// Effect Timer: a plugin for MHGU Recomp (Monster Hunter Generations Ultimate 1.4.0). A bar under each of the two status icons beside
 // the hunter's health shows how much of the effect's time is left. (colors.h: the bar's colors. settings.h: the settings and their page)
 // Offsets are offsets in the game's main module; T is where that module starts at run time.
 #include "api.h"
@@ -123,14 +123,14 @@ EXPORT void forge_onImGuiFreeRender(void){
     for(int i=0;i<2;i++)meter(dl,x+i*34,y,shown[i],i);
 }
 EXPORT void forge_onLoad(u8 *p){
-    ((u16*)p)[0]=1;((u16*)p)[1]=5;((u16*)p)[2]=0;*put((char*)p+6,"Buff Timers")=0;
+    ((u16*)p)[0]=1;((u16*)p)[1]=5;((u16*)p)[2]=0;*put((char*)p+6,"Effect Timer")=0;
 }
 EXPORT void forge_onInit(void){
     T=forge_mem_getMainTextAddr();
     if(U32(T,0x1639250)!=0x02080100 || U32(T,0x16395b0)!=0x0fff0000){
-        forge_log(2,"[buff] this is not version 1.4.0 of the game: the mod stays off");return;
+        forge_log(2,"[effecttimer] this is not version 1.4.0 of the game: the mod stays off");return;
     }
     forge_hook_create((void*)(T+0x63487c),plate,&native_plate);
     forge_hook_create((void*)(T+0x919cfc),draw,&native_draw);
-    forge_log(1,"[buff] v1.0 loaded");
+    forge_log(1,"[effecttimer] v1.0 loaded");
 }

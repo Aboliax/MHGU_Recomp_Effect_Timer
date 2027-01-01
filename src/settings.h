@@ -18,7 +18,7 @@ static u32 settings_io(int write){
     int n=0;
     if(mount)while(n<32 && mount[n])n++;
     if(!n || n==32)return 1;
-    *put(put(path,mount),":/buff_timer_colors.bin")=0;
+    *put(put(path,mount),":/effect_timer.bin")=0;
     Settings data;
     u32 f=0,rc=fs_open(&f,path,write?6:1);
     if((rc&0x3fffff)==0x202){
@@ -38,7 +38,7 @@ static u32 settings_io(int write){
         rc=_ZN2nn2fs11GetFileSizeEPxNS0_10FileHandleE(&size,f);
         if(!rc && size==sizeof data){
             rc=_ZN2nn2fs8ReadFileENS0_10FileHandleExPvj(f,0,&data,sizeof data);
-            if(!rc && !restore(&data))forge_log(2,"[buff] invalid colors, using defaults");
+            if(!rc && !restore(&data))forge_log(2,"[effecttimer] invalid colors, using defaults");
         }
     }
     fs_close(f);
@@ -51,7 +51,7 @@ EXPORT void forge_onUpdate(void){
     u32 rc=settings_io(loaded);
     forge_fs_unmountSaveData();
     if(rc){
-        if(!save_error)forge_log(2,"[buff] settings error %x",rc);
+        if(!save_error)forge_log(2,"[effecttimer] settings error %x",rc);
         save_error=1;retry=120;if(loaded)dirty=1;
     }else{loaded=1;save_error=0;}
 }
@@ -82,7 +82,7 @@ static void editor(int group){
     igPopID();
 }
 EXPORT void forge_onImGuiRender(void){
-    if(!igTreeNode_Str("Buff Timers"))return;
+    if(!igTreeNode_Str("Effect Timer"))return;
     if(save_error)igTextUnformatted("Settings unavailable. Retrying...",0);
     if(loaded){
         igTextUnformatted("Seconds remaining. Click a swatch to edit.",0);
